@@ -1,0 +1,2 @@
+langchain-community==0.0.20
+langchain-openai==0.0.5

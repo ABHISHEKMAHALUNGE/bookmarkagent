@@ -73,11 +73,11 @@ model VerificationToken {
 model Bookmark {
   id        String   @id @default(cuid())
   url       String   @db.Text
-  title     String?  // We can scrape this from the HTML <title> tag later
-  content   String?  @db.Text // The full, cleaned text content of the page
-  summary   String?  @db.Text // The AI-generated summary
-  entities  String?  // We'll store the extracted entities as a JSON string for now
-  embedding Unsupported("vector(1536)")? // This is for the pgvector extension. Prisma doesn't fully support it yet, so we use Unsupported.
+  title     String?
+  content   String?  @db.Text
+  summary   String?  @db.Text
+  entities  String?
+  status    String   @default("pending") // Add this line: pending, processing, completed, failed
   userId    String   @map("user_id")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
